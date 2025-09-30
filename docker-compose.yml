@@ -1,0 +1,30 @@
+services:
+  crypto-service:
+    build: ./crypto-service
+    container_name: qumail_crypto
+    ports:
+      - "7000:7000"
+    volumes:
+      - ./crypto-service:/app
+    command: python main.py
+    networks:
+      - qumail-network
+
+  backend:
+    build: ./backend
+    container_name: qumail_backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      - CRYPTO_SERVICE_URL=http://crypto-service:7000
+    depends_on:
+      - crypto-service
+    networks:
+      - qumail-network
+
+networks:
+  qumail-network:
+    driver: bridge

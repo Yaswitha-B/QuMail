@@ -56,3 +56,10 @@ It integrates **Quantum Key Distribution (QKD)** with standard email protocols t
 - Flexible cryptographic backend to support new standards.  
 
 ---
+
+## How to run
+
+Make sure Docker is running, then run:
+
+```bash
+docker compose up --build
